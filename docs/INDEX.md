@@ -1,5 +1,7 @@
 # Documentation index
 
+- [December PA2 review and submission checklist](pa2/README.md)
+
 - [Project proposal](01_project_proposal.md)
 - [Objectives and scope](02_objectives_and_scope.md)
 - [Evidence of relevance and user research](03_evidence_of_relevance_and_user_research.md)

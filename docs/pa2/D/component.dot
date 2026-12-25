@@ -1,0 +1,24 @@
+digraph G {
+ graph [bgcolor="white", pad=.16, ranksep=.4,nodesep=.28, fontname="Liberation Sans Bold",fontsize=15,fontcolor="#163857",labelloc=t,label="C4 components  /  AnalysisServer",rankdir=TB];
+ node [shape=box,style=filled,color="#2A647A",fillcolor="#EDF6F7",fontname="Liberation Sans",fontsize=12,margin=".16,.10"];
+ edge [fontname="Liberation Sans",fontsize=10,color="#32536D",fontcolor="#1E425C",arrowsize=.7];
+c [label="ReviewUI [client]"];
+a [label="AnalysisServer [API]"];
+b [label="ChromiumCapture"];
+f [label="FusedDetector"];
+e [label="EvidenceLinker"];
+v [label="Evaluator"];
+l [label="LocalStore [data]"];
+p [label="PublicWebsite [external]"];
+c -> a [label="URL or review"];
+a -> b [label="capture job"];
+b -> p [label="GET page"];
+b -> l [label="save bundle"];
+b -> f [label="region features"];
+f -> e [label="scores and boxes"];
+e -> l [label="save findings"];
+a -> e [label="request export"];
+a -> v [label="split and method IDs"];
+v -> l [label="read labelled regions"];
+a -> l [label="append decision"];
+}

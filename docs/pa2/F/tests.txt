@@ -1,0 +1,15 @@
+test_all_layouts (test_probe.Alignment.test_all_layouts) ... ok
+test_bounds (test_probe.Alignment.test_bounds) ... ok
+test_displaced (test_probe.Alignment.test_displaced) ... ok
+test_duplicates (test_probe.Alignment.test_duplicates) ... ok
+test_gate_boundary (test_probe.Alignment.test_gate_boundary) ... ok
+test_image_required (test_probe.Alignment.test_image_required) ... ok
+test_manifest (test_probe.Alignment.test_manifest) ... ok
+test_no_consent (test_probe.Alignment.test_no_consent) ... ok
+test_structure_required (test_probe.Alignment.test_structure_required) ... ok
+test_text_required (test_probe.Alignment.test_text_required) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.223s
+
+OK

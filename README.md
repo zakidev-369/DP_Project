@@ -6,6 +6,12 @@ Supervisor: **Ахметжанова Шынар Егеубаевна**.
 
 The proposed application helps web developers, designers and QA reviewers inspect suspected deceptive cues using screenshots, visible text and DOM features. It shows evidence for human review and compares text-only, image-only and multimodal models on unseen websites.
 
+## PA2 • December 2026
+
+[Design review and outstanding work](docs/pa2/README.md) · [Report](docs/pa2/report/DP_PA2_Report.pdf) · [Tested alignment probe](docs/pa2/F/) · [Sprint plan](docs/pa2/G-plan.md)
+
+The controlled probe aligned 20 synthetic fixtures. The field experiment and model evaluation are pending. Keep all real captures and private manifests out of Git.
+
 ## Status for 24 October 2026
 
 Analysis and design package with an offline demonstration. There is no trained detector, completed dataset, production capture service or measured detection accuracy in this submission. User discussions, supervisor feedback and a real YouTrack project require completion or links from the team.

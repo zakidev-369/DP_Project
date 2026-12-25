@@ -1,0 +1,4 @@
+private*.json
+private-field/
+.venv/
+__pycache__/

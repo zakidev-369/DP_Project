@@ -1,0 +1,21 @@
+@startuml
+title UML sequence / Review and export one finding
+actor Reviewer
+Reviewer -> ReviewUI : Submit permitted URL
+ReviewUI -> AnalysisServer : Create job
+AnalysisServer -> LocalStore : Save capture and scores
+LocalStore --> AnalysisServer : Return IDs
+AnalysisServer --> ReviewUI : Return linked evidence
+ReviewUI --> Reviewer : Show highlighted region
+Reviewer -> ReviewUI : Choose Uncertain
+ReviewUI -> AnalysisServer : Post decision
+AnalysisServer -> LocalStore : Append Review
+LocalStore --> AnalysisServer : Confirm write
+AnalysisServer --> ReviewUI : Return review ID
+Reviewer -> ReviewUI : Request export
+ReviewUI -> AnalysisServer : Get bundle
+AnalysisServer -> LocalStore : Read joined evidence
+LocalStore --> AnalysisServer : Return records
+AnalysisServer --> ReviewUI : Deliver ZIP
+ReviewUI --> Reviewer : Save report
+@enduml

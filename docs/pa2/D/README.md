@@ -1,0 +1,6 @@
+# D. Architecture views
+Open the PDFs at full size. The DOT and PlantUML files are editable sources. Arrows show the direction of each named interaction. C4 diagrams separate the external site, user roles and local software. The component view expands AnalysisServer. The UML sequence abstracts the internal detector calls into the capture and scoring step. The data view gives multiplicities from source to target. PK denotes a primary key and FK a foreign key.
+
+The planned ReviewUI is a browser client. AnalysisServer is a loopback-only Python service. A job creates one capture or records failure. ChromiumCapture handles retrieval. FusedDetector produces region scores. EvidenceLinker joins text and screenshots by capture and region. Evaluator consumes frozen groups and writes comparison results. LocalStore uses SQLite and files. A failed capture creates no prediction. An ambiguous review adds an Uncertain row.
+
+The runnable slice implements EvidenceLinker, a rule-based FusedDetector, and a file-only LocalStore in F/probe.py. F/field.py provides the ChromiumCapture adapter. ReviewUI, AnalysisServer, Evaluator, trained classifiers and SQLite integration are planned. The local backlog board is separate from the product UI.

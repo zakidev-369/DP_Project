@@ -1,0 +1,16 @@
+digraph G {
+ graph [bgcolor="white", pad=.16, ranksep=.4,nodesep=.28, fontname="Liberation Sans Bold",fontsize=15,fontcolor="#163857",labelloc=t,label="C4 containers  /  Local analysis",rankdir=TB];
+ node [shape=box,style=filled,color="#2A647A",fillcolor="#EDF6F7",fontname="Liberation Sans",fontsize=12,margin=".16,.10"];
+ edge [fontname="Liberation Sans",fontsize=10,color="#32536D",fontcolor="#1E425C",arrowsize=.7];
+u [label="Designer or reviewer\n[Person]"];
+c [label="ReviewUI\n[Browser client]"];
+s [label="AnalysisServer\n[Local Python service]"];
+w [label="PublicWebsite\n[External system]"];
+l [label="LocalStore\n[SQLite and files]"];
+u -> c [label="submits URL or decision"];
+c -> s [label="local HTTP request"];
+s -> c [label="evidence or ZIP"];
+s -> w [label="permitted HTTPS GET"];
+s -> l [label="writes capture and reviews"];
+l -> s [label="reads frozen inputs"];
+}

@@ -1,0 +1,21 @@
+﻿Summary,Description,Priority,Owner,Hours,Week,Requirement,Acceptance test
+B01 FR-1 Validate a single permitted URL,ReviewUI • One approved English HTTPS URL creates one job. A second URL or unlisted host creates zero jobs.,Must,Zaki,2,3,FR-1,AT-01
+B02 FR-2 Render the approved page,ChromiumCapture • An approved static page produces one Chromium viewport of 1366 × 768 CSS pixels at scale 1.,Must,Zaki,3,3,FR-2,AT-02
+B03 FR-3 Extract visible words,"ChromiumCapture • For a page with one visible and one hidden label, only the visible label appears.",Must,Akbar,2,3,FR-3,AT-03
+B04 FR-4 Save a viewport screenshot,ChromiumCapture • The stored PNG opens at 1366 × 768 and carries the current capture ID in its manifest.,Must,Zaki,2,3,FR-4,AT-04
+B05 FR-5 Record region properties,"ChromiumCapture • Each of three controls has a tag, bounding box, font size and foreground and background colours matching browser values.",Must,Akbar,3,3,FR-5,AT-05
+B16 NFR-1 Replay a frozen capture,LocalStore • Three reads of one capture return the same SHA-256 digest for each stored input. Changing one byte invalidates the manifest.,Must,Zaki,2,3,NFR-1,AT-16
+B06 FR-6 Propose candidates for four cues,"FusedDetector • Four controlled cases each yield their expected cue and a score in [0,1]. A blank page yields no candidate.",Must,Akbar,6,4,FR-6,AT-06
+B07 FR-7 Link evidence to a candidate,"EvidenceLinker • On 20 reserved pages across five groups, at least 18 show matching text, screenshot location and DOM evidence.",Must,Zaki,4,4,FR-7,AT-07
+B08 FR-8 Show the region in context,ReviewUI • Selecting the second of two candidates highlights only its box and shows the matching excerpt and styles.,Must,Zaki,3,5,FR-8,AT-08
+B09 FR-9 Record a review decision,"ReviewUI • Accept, Reject and Uncertain each persist after reopening. A fourth value is refused.",Must,Zaki,3,5,FR-9,AT-09
+B10 FR-10 Preserve original predictions,LocalStore • After three successive reviews the prediction hash is unchanged and three distinct decision rows remain.,Must,Zaki,3,5,FR-10,AT-10
+B11 FR-11 Export a review bundle,"EvidenceLinker • A two-finding ZIP opens offline with two prediction IDs, both decisions, text, coordinates, style data and referenced PNGs.",Must,Zaki,4,6,FR-11,AT-11
+B12 FR-12 Run matched comparisons,Evaluator • All three methods produce scores for the same 12 region IDs and label version on an integration fixture.,Must,Akbar,5,6,FR-12,AT-12
+B17 NFR-2 Keep analysis local,"AnalysisServer • With a frozen capture, outbound network logging records zero external requests during scoring, review and export.",Must,Zaki,3,6,NFR-2,AT-17
+B18 NFR-3 Recover from failed capture,ChromiumCapture • A stalled request produces a failure record within 20 seconds. The next valid fixture completes without restarting.,Must,Zaki,2,6,NFR-3,AT-18
+B13 FR-13 Partition data by website group,"Evaluator • The group intersection across train, validation and test is empty. Injecting one duplicate group stops the run.",Must,Zaki,4,7,FR-13,AT-13
+B14 FR-14 Validate dataset coverage,"Evaluator • The release check accepts 400–600 unique labelled regions, at least 30 independent groups and at least 20% negatives. It rejects 399 regions or 19% negatives.",Must,Akbar,4,7,FR-14,AT-14
+B15 FR-15 Report results by method,"Evaluator • For TP=2, FP=1, FN=1, F1 rounds to 0.667. Output includes each class, macro F1, negative false positives, class and site counts.",Must,Akbar,5,8,FR-15,AT-15
+B19 NFR-4 Measure elapsed processing time,Evaluator • For 20 local runs the report contains 20 nonnegative durations plus median and 95th percentile in milliseconds.,Should,Zaki,3,8,NFR-4,AT-19
+B20 NFR-5 Support keyboard review,"ReviewUI • A reviewer opens a finding, chooses Uncertain and saves with zero mouse actions and visible focus throughout.",Could,Zaki,2,9,NFR-5,AT-20

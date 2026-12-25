@@ -1,0 +1,14 @@
+digraph G {
+ graph [bgcolor="white", pad=.16, ranksep=.4,nodesep=.28, fontname="Liberation Sans Bold",fontsize=15,fontcolor="#163857",labelloc=t,label="C4 context  /  Deceptive design detector",rankdir=TB];
+ node [shape=box,style=filled,color="#2A647A",fillcolor="#EDF6F7",fontname="Liberation Sans",fontsize=12,margin=".16,.10"];
+ edge [fontname="Liberation Sans",fontsize=10,color="#32536D",fontcolor="#1E425C",arrowsize=.7];
+d [label="Designer or developer\n[Person]"];
+u [label="Usability reviewer\n[Person]"];
+p [label="Project team\n[Person]"];
+s [label="Deceptive design detector\n[Local software system]"];
+w [label="PublicWebsite\n[External system]"];
+d -> s [label="starts a job and inspects cues"];
+u -> s [label="reviews and exports evidence"];
+p -> s [label="compares held-out results"];
+s -> w [label="requests one permitted page"];
+}

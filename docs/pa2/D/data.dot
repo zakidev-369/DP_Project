@@ -1,0 +1,18 @@
+digraph G {
+ graph [bgcolor="white", pad=.16, ranksep=.4,nodesep=.28, fontname="Liberation Sans Bold",fontsize=15,fontcolor="#163857",labelloc=t,label="UML class diagram  /  Evidence and review history",rankdir=TB];
+ node [shape=box,style=filled,color="#2A647A",fillcolor="#EDF6F7",fontname="Liberation Sans",fontsize=12,margin=".16,.10"];
+ edge [fontname="Liberation Sans",fontsize=10,color="#32536D",fontcolor="#1E425C",arrowsize=.7];
+g [label="SiteGroup\nPK group_id"];
+j [label="Job\nPK job_id, FK group_id, URL, status"];
+c [label="Capture\nPK capture_id, FK job_id, digest, PNG path"];
+r [label="Region\nPK region_id, FK capture_id, box, text, style"];
+p [label="Prediction\nPK prediction_id, FK region_id, method, cue, score"];
+l [label="ReferenceLabel\nPK label_id, FK region_id, cue, version"];
+v [label="Review\nPK review_id, FK prediction_id, decision, time"];
+g -> j [label="1 groups 0..*"];
+j -> c [label="1 yields 0..1"];
+c -> r [label="1 contains 0..*"];
+r -> p [label="1 receives 0..*"];
+r -> l [label="1 has 0..*"];
+p -> v [label="1 has 0..*"];
+}

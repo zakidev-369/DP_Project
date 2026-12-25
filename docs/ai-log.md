@@ -8,3 +8,5 @@ The working brief was to expand the two-person project sketch under PA2 §§3–
 25 December 2026. Prompt: “you can use this template for my report ieee style”. ChatGPT (Codex) transferred the PA1 summary and PA2 report into the supplied AITU template, formatted tables and figures, and checked the rendered PDF. The field trial, individual effort and supervisor review remain unverified.
 
 25 December 2026. The authors requested the formal appearance of the supplied Capstone Project paper. ChatGPT (Codex) adapted the typography and organization, carried over the supplied bibliography and checked the exported pages.
+
+25 December 2026. ChatGPT (Codex) grouped repository paths in Appendix A before References at the authors’ request and linked summaries to the corresponding entries.

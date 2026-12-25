@@ -6,3 +6,5 @@ The working brief was to expand the two-person project sketch under PA2 §§3–
 25 December 2026. The team requested a check against https://github.com/zakidev-369/DP_Project and necessary changes. ChatGPT / Codex compared the October snapshot, reconciled capture dimensions and responsibilities, linked the report, added a tracker CSV, automated checks and a workflow, and reran the offline evidence. No team, supervisor or remote CI approval is implied.
 
 25 December 2026. Prompt: “you can use this template for my report ieee style”. ChatGPT (Codex) transferred the PA1 summary and PA2 report into the supplied AITU template, formatted tables and figures, and checked the rendered PDF. The field trial, individual effort and supervisor review remain unverified.
+
+25 December 2026. The authors requested the formal appearance of the supplied Capstone Project paper. ChatGPT (Codex) adapted the typography and organization, carried over the supplied bibliography and checked the exported pages.

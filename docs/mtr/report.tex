@@ -54,11 +54,11 @@ The React and TypeScript client in \source{mtr/frontend/src/main.tsx} uses Tailw
 \subsection{Browser and Feature Extraction}
 The worker in \source{mtr/capture.py} uses Playwright~\cite{playwright}. It fulfills the synthetic document request from a local file, disables service workers and aborts other requests. At a $1366\times768$ viewport with scale one, it reads visible headings, paragraphs, links and buttons inside the viewport. Each region has text, tag, font size, colors and a bounding box. A single PNG supplies pixel measurements.
 \subsection{Candidate Generation}
-In \source{mtr/detect.py}, Pillow converts each crop to grayscale. A standard deviation below two suppresses nearly blank regions. Phrase rules flag examples of confirmshaming, misleading opt-out wording and urgency. For the consent pair, let $A$ denote area in pixels, $\mu$ mean grayscale value and $f$ font size. The rule flags refusal when all three conditions hold:
+In \source{mtr/detect.py}, Pillow converts each crop to grayscale. A standard deviation below two suppresses nearly blank regions. Phrase rules flag examples of confirmshaming, misleading opt-out wording and urgency. For the consent pair, let $A$ denote area in pixels, $\mu$ mean grayscale value and $f$ font size. For accept ($a$) and reject ($r$), the rule flags refusal when all three conditions hold:
 \[
- A_{\mathrm{accept}}/A_{\mathrm{reject}}\geq2,\quad
- |\mu_{\mathrm{accept}}-\mu_{\mathrm{reject}}|\geq45,\quad
- f_{\mathrm{accept}}>f_{\mathrm{reject}}.
+ A_{a}/A_{r}\geq2,\quad
+ |\mu_{a}-\mu_{r}|\geq45,\quad
+ f_{a}>f_{r}.
 \]
 These provisional cutoffs are engineering choices. Mean pixel brightness does not measure formal accessibility contrast. A finding contains a reason and a region index. It does not estimate a probability.
 \subsection{Persistence and Integration}

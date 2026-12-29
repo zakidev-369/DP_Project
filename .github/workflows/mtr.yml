@@ -36,7 +36,7 @@ jobs:
       - name: Compile the midterm PDFs from the tested build
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends texlive-publishers texlive-latex-extra texlive-lang-cyrillic texlive-fonts-recommended cm-super poppler-utils
+          sudo apt-get install -y --no-install-recommends pandoc texlive-publishers texlive-latex-extra texlive-lang-cyrillic texlive-fonts-recommended cm-super poppler-utils
           mkdir -p package/Overleaf package/evidence
           cp docs/mtr/*.tex mtr/evidence/review.png package/Overleaf/
           cp mtr/frontend/package-lock.json results.xml mtr/evidence/review.png package/evidence/
@@ -58,6 +58,14 @@ jobs:
           zip -q -j MTR_Overleaf.zip Overleaf/*
           rm -r Overleaf
           cp ../docs/mtr/progress.csv .
+          cp ../docs/mtr/defense.md .
+          pandoc ../docs/mtr/talk.md -f markdown -t pptx --slide-level=1 --resource-path=evidence -o MTR_Editable_DRAFT.pptx
+          python -m pip install openpyxl
+          python ../docs/mtr/check.py
+          cd ..
+          git archive --format=zip -o package/PatternLens_Source.zip HEAD README.md .github/workflows/mtr.yml mtr docs/mtr docs/ai-log.md
+          git archive --format=zip -o package/PatternLens_Demo.zip HEAD README.md mtr
+          zip -qr package/PatternLens_Demo.zip mtr/frontend/dist mtr/frontend/package-lock.json
       - uses: actions/upload-artifact@v4
         with:
           name: MTR-review-package

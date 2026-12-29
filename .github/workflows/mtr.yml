@@ -1,0 +1,34 @@
+name: MTR verification
+on:
+  push:
+    branches: [mtr-prototype]
+    paths: ['mtr/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prototype:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test mtr/tests/*.test.mjs
+      - run: npm --prefix mtr/frontend install && npm --prefix mtr/frontend run build
+      - run: pip install -r mtr/requirements.txt && python -m playwright install --with-deps chromium
+      - run: python -m pytest -v mtr/tests --junitxml=results.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mtr-verification
+          path: |
+            results.xml
+            mtr/frontend/dist
+            mtr/evidence/*.png

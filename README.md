@@ -9,6 +9,12 @@ Supervisor: Ахметжанова Шынар Егеубаевна
 
 This branch runs a real browser against five synthetic HTML documents. It measures visible control geometry, pixels and wording. A rule match is a review candidate. The project has no trained classifier or measured classification accuracy at this stage. No third-party website is fetched. Do not paste personal data.
 
+## Windows quick start
+
+Install Python 3.12 and Node.js 22.12 or later in the 22 series, including npm. Download this branch as ZIP and extract it to a short, writable path such as C:\PatternLens. Open the folder containing this README. Double-click **Start-PatternLens.cmd**. The first run needs internet, builds the UI and runs both test suites before opening the page. Keep the terminal open. Press Ctrl+C to stop. Future runs reuse the setup. The printed address changes if port 8000 is busy.
+
+After source or dependency changes run `.\Start-PatternLens.cmd setup` in PowerShell. For tests without opening a browser window use `.\Start-PatternLens.cmd verify`. If setup fails, copy the first error. Avoid re-extracting over a working demo before the defense. Rehearse with Wi-Fi off after the initial setup.
+
 ## Windows 11 · PowerShell
 
 Install Git, Python 3.12 and Node.js 22 with npm. Initial setup requires internet. Use a new directory for a clean checkout.

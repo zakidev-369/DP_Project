@@ -2,7 +2,7 @@ name: MTR verification
 on:
   push:
     branches: [mtr-prototype]
-    paths: ['mtr/**', 'docs/mtr/*.tex', 'docs/mtr/talk.md', 'docs/mtr/check.py', '.github/workflows/mtr.yml']
+    paths: ['mtr/**', 'Start-PatternLens.cmd', 'docs/mtr/progress.csv', 'docs/mtr/*.tex', 'docs/mtr/talk.md', 'docs/mtr/check.py', '.github/workflows/mtr.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -63,10 +63,27 @@ jobs:
           python -m pip install openpyxl
           python ../docs/mtr/check.py
           cd ..
-          git archive --format=zip -o package/PatternLens_Source.zip HEAD README.md .github/workflows/mtr.yml mtr docs/mtr docs/ai-log.md
-          git archive --format=zip -o package/PatternLens_Demo.zip HEAD README.md mtr
+          git archive --format=zip -o package/PatternLens_Source.zip HEAD Start-PatternLens.cmd README.md .github/workflows/mtr.yml mtr docs/mtr docs/ai-log.md
+          git archive --format=zip -o package/PatternLens_Demo.zip HEAD Start-PatternLens.cmd README.md mtr
           zip -qr package/PatternLens_Demo.zip mtr/frontend/dist mtr/frontend/package-lock.json
       - uses: actions/upload-artifact@v4
         with:
           name: MTR-review-package
           path: package/
+
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Windows installer, tests and live HTTP startup
+        shell: cmd
+        run: call Start-PatternLens.cmd verify

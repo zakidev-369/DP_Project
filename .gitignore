@@ -11,3 +11,8 @@ artifacts/captures/
 *.sqlite
 *.db
 work/
+
+mtr/frontend/dist/
+mtr/evidence/
+.pytest_cache/
+results.xml

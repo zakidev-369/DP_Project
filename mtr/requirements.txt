@@ -1,0 +1,6 @@
+fastapi==0.115.12
+uvicorn==0.34.2
+playwright==1.52.0
+pillow==11.3.0
+pytest==8.4.1
+httpx==0.28.1

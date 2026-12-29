@@ -2,7 +2,7 @@ name: MTR verification
 on:
   push:
     branches: [mtr-prototype]
-    paths: ['mtr/**', 'docs/mtr/*.tex', '.github/workflows/mtr.yml']
+    paths: ['mtr/**', 'docs/mtr/*.tex', 'docs/mtr/talk.md', 'docs/mtr/check.py', '.github/workflows/mtr.yml']
   workflow_dispatch:
 permissions:
   contents: read

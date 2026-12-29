@@ -67,13 +67,9 @@ The interface requests one registered URL. FastAPI checks it against our five ex
 
 # Technical decisions and alternatives
 
-| Choice | Alternative | Trade-off |
-|---|---|---|
-| One capture | Reload for each method | Stable input costs storage |
-| Explicit rules | Train a model now | Explainable but limited to known patterns |
-| Append reviews | Overwrite the result | Preserves disagreement but requires joins |
-
-The consent rule needs twice the area, a larger font and at least 45 levels of mean grayscale difference.
+- Reusing a capture keeps the input stable across methods. Reloading saves storage but can change the banner.
+- Explicit rules work without labeled training data. They only cover patterns we define.
+- Appending reviews preserves disagreement. Overwriting would simplify queries but erase history.
 
 ::: notes
 6. Akbar, 3:45–4:30

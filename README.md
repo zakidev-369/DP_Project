@@ -25,8 +25,10 @@ cd PatternLens-MTR
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r mtr/requirements.txt
 .\.venv\Scripts\python.exe -m playwright install chromium
-npm.cmd --prefix mtr/frontend install
-npm.cmd --prefix mtr/frontend run build
+Push-Location mtr/frontend
+npm.cmd install
+npm.cmd run build
+Pop-Location
 .\.venv\Scripts\python.exe -m pytest -v mtr/tests
 node --test mtr/tests/fixtures.test.mjs
 .\.venv\Scripts\python.exe -m uvicorn mtr.server:app --host 127.0.0.1 --port 8000

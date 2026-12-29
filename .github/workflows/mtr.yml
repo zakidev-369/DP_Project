@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --test mtr/tests/*.test.mjs
-      - run: npm --prefix mtr/frontend install && npm --prefix mtr/frontend run build
+      - run: npm --prefix mtr/frontend install && npm --prefix mtr/frontend audit --audit-level=high && npm --prefix mtr/frontend run build
       - run: pip install -r mtr/requirements.txt && python -m playwright install --with-deps chromium
       - run: python -m pytest -v mtr/tests --junitxml=results.xml
       - uses: actions/upload-artifact@v4
@@ -29,6 +29,7 @@ jobs:
         with:
           name: mtr-verification
           path: |
+            mtr/frontend/package-lock.json
             results.xml
             mtr/frontend/dist
             mtr/evidence/*.png

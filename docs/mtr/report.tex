@@ -1,0 +1,117 @@
+\documentclass[conference,a4paper,10pt]{IEEEtran}
+\usepackage[T1,T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian,english]{babel}
+\usepackage{booktabs,tabularx,graphicx}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\newcommand{\branch}{https://github.com/zakidev-369/DP_Project/tree/mtr-prototype}
+\newcommand{\source}[1]{\href{\branch/#1}{\texttt{\detokenize{#1}}}}
+\title{Development of a Multimodal AI System for Detecting Deceptive Design Patterns in Web Applications}
+\author{\IEEEauthorblockN{Zaki Sadaqatzada (SE-2402) and Akbar Khalili (SE-2409)}
+\IEEEauthorblockA{School of Software Engineering, Astana IT University, Astana, Kazakhstan\\
+Supervisor: \foreignlanguage{russian}{Ахметжанова Шынар Егеубаевна}\\
+Midterm progress report, 29 December 2026\\
+\href{\branch}{github.com/zakidev-369/DP\_Project/tree/mtr-prototype}}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two consent dialogs can contain identical words yet give refusal very different visual prominence. PatternLens captures a page once, combines text, screenshot pixels and element geometry, and lets a reviewer inspect, record and export a decision. Five synthetic pages exercise four cue categories and a negative control. The current results establish software behavior on controlled examples only.
+\end{abstract}
+\begin{IEEEkeywords}
+deceptive design, web interfaces, evidence alignment, human review
+\end{IEEEkeywords}
+\section{Introduction}
+\subsection{Problem}
+A reviewer needs to see which alternative a page makes less prominent. A transcript loses size and position. A screenshot alone leaves the underlying element ambiguous. A single capture preserves these signals together.
+\subsection{Objectives and Scope}
+The midterm goal is one complete investigation on a local desktop example. A reviewer opens the stored evidence after reloading the browser and checks that the original finding remains intact. External collection awaits permission.
+\subsection{Research Questions}
+How do text, image and combined approaches compare on unseen sites? How do reviewers assess a finding when they can inspect the underlying evidence? The prototype prepares inputs for both questions. Neither has yet been answered.
+\section{Related Work}
+Mathur et al. studied deceptive patterns in online shopping~\cite{mathur}. Our prototype narrows the task to observable cues. Urgency wording can indicate pressure without establishing whether a deadline is genuine.
+\section{Requirements}
+PA2 identified 15 functional and five quality requirements. Eighteen are essential. Table~\ref{req} distinguishes implemented behavior from the open field trial. Appendix A links the evidence.
+\begin{table}[ht]
+\caption{Selected requirements and midterm evidence}\label{req}
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+ID & Acceptance evidence or remaining gap\\\midrule
+FR-1 & One registered URL starts one job. Unlisted inputs and arrays are rejected.\\
+FR-6 & Each positive example yields the intended cue. The balanced control produces none.\\
+FR-7 & Alignment on 18 of 20 independent reserved pages remains unverified.\\
+FR-8--10 & The UI highlights a control. Three reviews leave the prediction digest unchanged.\\
+FR-11 & JSON includes a base64 PNG and review history. The planned ZIP export remains future work.\\
+\bottomrule\end{tabularx}
+\end{table}
+\section{Architecture and Design}
+The React browser client sends a job to a local Python service. A single Chromium worker renders the selected document. SQLite stores image bytes and predictions together. The interface scales the original rectangle to the displayed image size.
+\subsection{Decisions and Alternatives}
+Reloading per method could change a banner under comparison. One stored capture costs disk space but preserves the original state. Overwriting a prediction would lose disagreements. A separate review table requires a join during export but preserves the sequence of decisions. Trained fusion requires labeled data. Explicit rules provide a reproducible baseline while data collection is pending.
+\section{Implementation}
+\subsection{Client and API}
+The React and TypeScript client in \source{mtr/frontend/src/main.tsx} uses Tailwind CSS. Vite builds the client. FastAPI serves the UI and API on one loopback origin. The menu reads \texttt{GET /api/pages}. A submission sends one exact URL to \texttt{POST /api/jobs}. The server in \source{mtr/server.py} rejects unknown inputs before launching the browser. A semaphore limits concurrent captures to one. Failure creates a distinct history record.
+\subsection{Browser and Feature Extraction}
+The worker in \source{mtr/capture.py} uses Playwright~\cite{playwright}. It fulfills the synthetic document request from a local file, disables service workers and aborts other requests. At a $1366\times768$ viewport with scale one, it reads visible headings, paragraphs, links and buttons inside the viewport. Each region has text, tag, font size, colors and a bounding box. A single PNG supplies pixel measurements.
+\subsection{Candidate Generation}
+In \source{mtr/detect.py}, Pillow converts each crop to grayscale. A standard deviation below two suppresses nearly blank regions. Phrase rules flag examples of confirmshaming, misleading opt-out wording and urgency. For the consent pair, let $A$ denote area in pixels, $\mu$ mean grayscale value and $f$ font size. The rule flags refusal when all three conditions hold:
+\[
+ A_{\mathrm{accept}}/A_{\mathrm{reject}}\geq2,\quad
+ |\mu_{\mathrm{accept}}-\mu_{\mathrm{reject}}|\geq45,\quad
+ f_{\mathrm{accept}}>f_{\mathrm{reject}}.
+\]
+These provisional cutoffs are engineering choices. Mean pixel brightness does not measure formal accessibility contrast. A finding contains a reason and a region index. It does not estimate a probability.
+\subsection{Persistence and Integration}
+A SHA-256 digest covers the PNG and serialized payload. The service checks it before reading evidence. Review rows reference a job and finding index. The interface accepts Accept, Reject or Uncertain. JSON includes the original screenshot and decisions. A digest can flag accidental changes but provides no signature.
+\subsection{Version Control and CI}
+The \texttt{mtr-prototype} branch starts at PA2 revision \texttt{b492923}. Revision \texttt{89ddde9} introduced the implementation. GitHub Actions builds the client and runs automated tests. The pinned browser installer failed on Ubuntu 26.04. Revision \texttt{4c0e2f0} selected Ubuntu 24.04. The pipeline retains the test XML and browser screenshot. Deployment remains local.
+\section{Testing and Evaluation}
+The end-to-end test loads the client, selects cookies, records Uncertain, reloads, reopens the job and downloads JSON. A separate check changes the stored payload and expects HTTP 409. Tests use isolated databases. The updated npm audit reported zero advisories.
+\begin{table}[ht]\caption{Checks on revision \texttt{c641018}}\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+Group & Passed & Failed\\\midrule
+Node fixture structure and isolation &20&0\\
+Python browser examples &5&0\\
+Invalid inputs &10&0\\
+Recovery, integrity and missing record &3&0\\
+Blank crops &4&0\\
+Browser journey &1&0\\\midrule
+Total &43&0\\\bottomrule\end{tabularx}
+\end{table}
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{review.png}
+\caption{The automated browser test reopens a saved review. The outline identifies the refusal control.}
+\end{figure}
+\section{Results and Discussion}
+The cookies and balanced examples keep wording fixed while changing visual treatment. Only the first produces a visual interference candidate. The PA2 experiment used another renderer and 20 fixtures. Neither count measures classification accuracy.
+\section{Project Management}
+\subsection{Progress against the Plan}
+The schedule allows 10 hours per member per week. Week 4 is underway and Week 5 is future work on the report date. NR means no time record was available. Variance is actual minus planned and remains undefined for incomplete entries.
+\begin{table}[ht]\caption{Member plans and actual team hours}
+\centering\footnotesize\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}\toprule
+Week and milestone & Zaki & Akbar & Plan & Actual\\\midrule
+3, Dec. 21: capture &9&8&17&NR\\
+4, Dec. 28: design &9&9&18&NR\\
+5, Jan. 4: review &9&8&17&Pending\\\midrule
+Through Week 5 &27&25&52&NR\\\bottomrule\end{tabularx}
+\end{table}
+\subsection{Scope Changes}
+The branch already exercises the planned review controls. The public trial awaits permission. Deferring timing statistics and keyboard shortcuts reduces 122 planned hours to 117 and raises the reserve from 38 to 43 hours against 40.5 hours of expected rework. CI duration does not measure student effort.
+\section{Limitations and Ethical Issues}
+Synthetic pages exclude personal data. Supervisor review of collection, retention and export remains pending. Future evaluation will keep shared templates in one partition. The goal is 400--600 regions from at least 30 groups with at least 20 percent negatives. Compare per-cue F1, macro F1, false alarms and missed regions on identical inputs.
+\section*{AI Use Statement}
+OpenAI ChatGPT (Codex) generated substantial code, tests, CI and draft documents. GitHub Actions executed the checks. Both students must verify and explain their work. See \source{docs/ai-log.md}.
+\section*{Individual Contribution Statement}
+These are PA2 assignments. Shared commits do not establish individual authorship.
+\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Team member & Assigned scope and evidence to verify\\\midrule
+Zaki Sadaqatzada & B01--02, B08--11. Capture, review UI and export. Personal evidence pending.\\
+Akbar Khalili & B03, B05--06, B12. Features, rules and evaluation. Personal evidence pending.\\\bottomrule\end{tabularx}
+\section*{Appendix A. Repository Evidence}
+Requirements, plan and traceability: \source{docs/pa2/A-SRS.md}, \source{docs/pa2/G-plan.md} and \source{docs/pa2/H-trace.md}. Tests: \source{mtr/tests/test_app.py} and \source{mtr/tests/fixtures.test.mjs}. \href{https://github.com/zakidev-369/DP_Project/actions/runs/52534078926}{Verification run 52534078926}. Time record: \source{docs/mtr/progress.csv}.
+\begin{thebibliography}{2}
+\bibitem{mathur} A. Mathur et al., Dark patterns at scale: Findings from a crawl of 11K shopping websites, \emph{Proc. ACM Hum.-Comput. Interact.}, vol. 3, no. CSCW, Art. 81, 2019, doi: 10.1145/3359183.
+\bibitem{playwright} Microsoft, Screenshots, \emph{Playwright for Python}. [Online]. Available: \url{https://playwright.dev/python/docs/screenshots}
+\end{thebibliography}
+\end{document}

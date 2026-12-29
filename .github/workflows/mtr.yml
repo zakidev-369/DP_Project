@@ -2,7 +2,7 @@ name: MTR verification
 on:
   push:
     branches: [mtr-prototype]
-    paths: ['mtr/**', '.github/workflows/mtr.yml']
+    paths: ['mtr/**', 'docs/mtr/*.tex', '.github/workflows/mtr.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,3 +33,32 @@ jobs:
             results.xml
             mtr/frontend/dist
             mtr/evidence/*.png
+      - name: Compile the midterm PDFs from the tested build
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-publishers texlive-latex-extra texlive-lang-cyrillic texlive-fonts-recommended cm-super poppler-utils
+          mkdir -p package/Overleaf package/evidence
+          cp docs/mtr/*.tex mtr/evidence/review.png package/Overleaf/
+          cp mtr/frontend/package-lock.json results.xml mtr/evidence/review.png package/evidence/
+          pip freeze > package/evidence/python-versions.txt
+          cd package/Overleaf
+          for name in report slides; do
+            for iteration in 1 2; do
+              pdflatex -interaction=nonstopmode -halt-on-error "$name.tex" > "$name.outlog" || { tail -45 "$name.outlog"; exit 1; }
+            done
+            grep -E 'Overfull|undefined references|Output written' "$name.log" || true
+            pdfinfo "$name.pdf" | grep Pages
+            pdftotext -layout "$name.pdf" "../evidence/$name.txt"
+          done
+          test "$(pdfinfo slides.pdf | awk '/Pages:/ {print $2}')" = 10
+          mv report.pdf ../MTR_Progress_Report_DRAFT.pdf
+          mv slides.pdf ../MTR_Defense_DRAFT.pdf
+          rm -f *.aux *.log *.out *.outlog *.toc *.snm *.nav
+          cd ..
+          zip -q -j MTR_Overleaf.zip Overleaf/*
+          rm -r Overleaf
+          cp ../docs/mtr/progress.csv .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MTR-review-package
+          path: package/

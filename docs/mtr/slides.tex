@@ -1,0 +1,123 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{booktabs,tabularx}
+\definecolor{navy}{HTML}{071A32}
+\definecolor{teal}{HTML}{00685D}
+\definecolor{mint}{HTML}{64EFDA}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=navy,bg=white}
+\setbeamercolor{frametitle}{fg=navy}
+\setbeamercolor{structure}{fg=teal}
+\setbeamerfont{frametitle}{size=\LARGE,series=\bfseries}
+\setbeamertemplate{frametitle}{\vspace{.4cm}\insertframetitle\par}
+\setbeamercolor{footline}{fg=white,bg=navy}
+\setbeamertemplate{footline}{\begin{beamercolorbox}[wd=\paperwidth,ht=3ex,dp=1.5ex,leftskip=1cm,rightskip=1cm]{footline}ASTANA IT UNIVERSITY \hfill PATTERNLENS \quad / \quad MIDTERM REVIEW \hfill \insertframenumber\ / 10\end{beamercolorbox}}
+\newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\itemline}[2]{\key{#1}\par #2\par\medskip}
+\begin{document}
+{\setbeamercolor{background canvas}{bg=navy}
+\begin{frame}[plain]
+\color{white}
+\textcolor{mint}{\textbf{ASTANA IT UNIVERSITY \qquad SOFTWARE ENGINEERING \qquad MTR}}\par\bigskip
+{\huge\bfseries Development of a Multimodal AI System for Detecting Deceptive Design Patterns in Web Applications\par}
+\bigskip
+{\large\textcolor{mint}{PatternLens: a working review prototype}}\par\bigskip
+Zaki Sadaqatzada (SE-2402) \qquad Akbar Khalili (SE-2409)\par\medskip
+\small\url{github.com/zakidev-369/DP_Project/tree/mtr-prototype}
+\end{frame}}
+\begin{frame}{Which choice did you notice first?}
+\begin{columns}[T]
+\column{.49\linewidth}
+\setbeamercolor{mock}{bg=navy,fg=white}
+\begin{beamercolorbox}[sep=1.4em,center]{mock}
+\large Allow optional cookies?\par\bigskip
+\colorbox{mint}{\textcolor{navy}{\strut\quad\bfseries Accept all\quad}}\par\medskip
+{\small Reject all}\par
+\end{beamercolorbox}\medskip
+\small Illustrative consent prompt
+\column{.46\linewidth}
+\itemline{Problem}{The same text can accompany very different visual choices.}
+\itemline{Users}{Designers and QA reviewers need to locate the control and check the evidence.}
+\itemline{Scope}{Five synthetic desktop pages. No external collection.}
+\end{columns}
+\end{frame}
+\begin{frame}{The prototype links a warning to its evidence}
+\begin{columns}
+\column{.62\linewidth}
+\includegraphics[width=\linewidth,height=6.15cm,keepaspectratio]{review.png}
+\column{.35\linewidth}\small
+\itemline{Capture}{Chromium renders the local HTML at $1366\times768$.}
+\itemline{Inspect}{The outline marks the suspected control. The reviewer can check its wording, size and pixel statistics.}
+\itemline{Preserve}{SQLite stores decisions separately from the prediction.}
+\end{columns}
+\end{frame}
+\begin{frame}{Live demonstration}
+\itemline{01 \quad Run the cookies example}{Select the local page and click Analyze page. Inspect the highlighted refusal.}
+\itemline{02 \quad Save a disagreement}{Choose Uncertain, refresh, reopen the job and choose Reject. Check both decisions and the evidence ID.}
+\itemline{03 \quad Export the record}{Download the JSON with the screenshot and decision history.}
+\itemline{04 \quad Change only the design}{Analyze the balanced example. Both buttons now carry equal visual weight.}
+\small\texttt{http://127.0.0.1:8000}
+\end{frame}
+\begin{frame}{How one capture becomes a review}
+\centering
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+\key{Component} & \key{Data flow}\\\midrule
+React + TypeScript & Select a registered page and send a job to FastAPI.\\[4pt]
+FastAPI & Validate the URL and allow one worker at a time.\\[4pt]
+Playwright & Serve local HTML and extract DOM regions and a PNG.\\[4pt]
+Pillow + Python & Check the crop, wording, button areas and pixel means.\\[4pt]
+SQLite & Retain the evidence digest, original prediction and reviews.\\[4pt]
+Review interface & Scale the outline to the image and export JSON.\\\bottomrule
+\end{tabularx}\par\bigskip
+\key{Only the five bundled documents are eligible.}
+\end{frame}
+\begin{frame}{Technical decisions and alternatives}
+\small
+\begin{tabularx}{\linewidth}{@{}p{3.5cm}p{3.2cm}X@{}}\toprule
+\key{Choice} & \key{Alternative} & \key{Reason and cost}\\\midrule
+One stored capture & Reload per method & Keeps the page stable but requires storage and integrity checks.\\[6pt]
+Explicit rules & Train a classifier now & A labeled dataset is still missing. Narrow rules can miss unfamiliar designs.\\[6pt]
+Separate review rows & Replace the model output & Preserves disagreement but requires ordered joins for export.\\\bottomrule
+\end{tabularx}\par\bigskip
+\key{Consent rule}\par
+Accept area at least twice Reject area, a larger font and at least 45 levels of mean grayscale difference. All three conditions must hold.
+\end{frame}
+\begin{frame}{Initial automated results}
+\begin{columns}[T]
+\column{.45\linewidth}
+{\Huge\key{20 / 20}}\par\medskip
+Fixture checks in Node.js\par\bigskip
+{\Huge\key{23 / 23}}\par\medskip
+Python and browser tests
+\column{.5\linewidth}
+\itemline{Coverage}{Five examples, ten invalid inputs, four blank crops, three API and integrity cases, one full browser journey.}
+\itemline{Failure and recovery}{The first runner could not install Chromium. Ubuntu 24.04 resolved the issue.}
+\end{columns}\bigskip
+\key{No classification accuracy claim.} These tests check software behavior.\par
+\scriptsize GitHub Actions 52534078926 \quad Revision c641018
+\end{frame}
+\begin{frame}{Progress against the PA2 plan}
+\small
+\begin{tabularx}{\linewidth}{@{}lXrrr@{}}\toprule
+\key{Week} &\key{Milestone}&\key{Zaki plan}&\key{Akbar plan}&\key{Actual}\\\midrule
+3 & Capture and requirements &9 h &8 h & Unlogged\\
+4 & Detection and alignment &9 h &9 h & Unlogged\\
+5 & Midterm review workflow &9 h &8 h & Upcoming\\\midrule
+Total & 52 planned team hours &27 h &25 h & Unconfirmed\\\bottomrule
+\end{tabularx}\par\bigskip
+\itemline{Delivery evidence}{The review workflow runs locally. The public-page trial awaits permission.}
+\itemline{Time variance}{Student work logs are still required. Test duration cannot substitute for actual effort.}
+\end{frame}
+\begin{frame}{Revised scope and individual walkthroughs}
+\itemline{Scope decision}{Defer timing statistics and shortcuts. Planned work falls from 122 to 117 hours, leaving 43 hours in reserve.}
+\itemline{Zaki Sadaqatzada \quad / \quad Capture and review}{Explain how a registered URL becomes a screenshot and how the interface reopens an unchanged finding.}
+\itemline{Akbar Khalili \quad / \quad Detection and evidence}{Explain the blank-crop check, wording rules and the comparison between balanced and unequal buttons.}
+\small These are assigned walkthroughs. Individual work records still require confirmation.
+\end{frame}
+\begin{frame}{What must happen before model evaluation?}
+\itemline{01 \quad Confirm permission}{Agree on collection, retention and export with the supervisor. Keep the demonstration synthetic until then.}
+\itemline{02 \quad Test browser alignment}{Check 20 independent reserved pages across five site groups. Require at least 18 aligned cases.}
+\itemline{03 \quad Evaluate on unseen sites}{Target 400--600 regions from at least 30 site groups. Compare text, image and combined approaches on the same regions.}
+\key{Questions and individual code review}\par
+\scriptsize AI assistance with implementation and drafts is documented in docs/ai-log.md.
+\end{frame}
+\end{document}

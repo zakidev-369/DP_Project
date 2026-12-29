@@ -10,10 +10,11 @@ from openpyxl.utils import get_column_letter
 
 with ZipFile("MTR_Editable_DRAFT.pptx") as deck:
     assert deck.testzip() is None
+    assert len([x for x in deck.namelist() if x.startswith("ppt/slides/slide") and x.endswith(".xml")])==10
     for i in range(1,11):
         s = ET.fromstring(deck.read(f"ppt/slides/slide{i}.xml"))
         notes = ET.fromstring(deck.read(f"ppt/notesSlides/notesSlide{i}.xml"))
-        assert len(" ".join(notes.itertext()))>70
+        assert len(" ".join(notes.itertext()))>140
         print(i, " ".join(s.itertext())[:90])
     assert any(x.startswith("ppt/media/") for x in deck.namelist())
 for material in ("slides","report"):

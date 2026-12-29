@@ -15,9 +15,7 @@ Good afternoon. I’m Zaki Sadaqatzada, presenting with Akbar Khalili. Our proje
 
 # Which choice did you notice first?
 
-| Accept all | Reject all |
-|---|---|
-| Large, filled button | Small, muted button |
+**Accept all** appears as a large, filled button. **Reject all** appears as a small, muted button.
 
 The same words can give very different visual weight to a choice.
 
@@ -99,11 +97,9 @@ The first installation failed because the runner’s operating system was incomp
 
 # Progress against the PA2 plan
 
-| Week | Milestone | Team plan | Actual |
-|---|---|---:|---|
-| 3 | Capture and requirements | 17 h | Unlogged |
-| 4 | Design and alignment | 18 h | Unlogged |
-| 5 | Review workflow | 17 h | Upcoming |
+- Week 3, capture and requirements. Plan 17 h. Actual hours unlogged.
+- Week 4, design and alignment. Plan 18 h. Actual hours unlogged.
+- Week 5, review workflow. Plan 17 h. Upcoming.
 
 52 hours planned through Week 5. Variance requires student time records. The local review workflow runs. The external trial awaits permission.
 

@@ -18,3 +18,5 @@ OpenAI ChatGPT (Codex) reviewed the PA2 backlog, template and repository. The us
 
 
 29 December 2026. Codex added a Windows launcher and automated Windows setup check following the request “do whatever needed”. Hosted checks do not document a student rehearsal or hours.
+
+30 December 2026. Codex extended the end-to-end test to cover both decisions, export consistency and the balanced control. The nine-slide rehearsal notes distinguish planned effort from actual hours. No individual authorship or time log is inferred from CI.

@@ -1,4 +1,5 @@
 import base64
+import json
 import os
 from pathlib import Path
 import socket
@@ -119,6 +120,20 @@ def test_user_journey():
             with page.expect_download() as download:
                 page.get_by_text("Export JSON",exact=False).click()
             assert download.value.suggested_filename.endswith(".json")
+            first = json.loads(download.value.path().read_bytes())
+            assert [r["decision"] for r in first["reviews"]] == ["Uncertain"]
+            page.get_by_text("Reject", exact=True).click()
+            expect(page.get_by_text("Reject ·", exact=False)).to_be_visible()
+            with page.expect_download() as second:
+                page.get_by_text("Export JSON", exact=False).click()
+            final = json.loads(second.value.path().read_bytes())
+            assert [r["decision"] for r in final["reviews"]] == ["Uncertain", "Reject"]
+            for field in ("id", "findings", "digest", "screenshot_png_base64"):
+                assert final[field] == first[field]
+            page.locator("select").select_option(url+"balanced")
+            page.get_by_text("Analyze page", exact=True).click()
+            expect(page.get_by_text("No matching cues", exact=True)).to_be_visible()
+            expect(page.locator(".outlineBox")).to_have_count(0)
             browser.close()
     finally:
         http.should_exit=True
